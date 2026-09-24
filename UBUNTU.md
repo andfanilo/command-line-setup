@@ -91,6 +91,7 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 brew install starship fzf zoxide eza
 
 # 3. CLI Apps
+# just from brew, not apt: Ubuntu 24.04's apt package is 1.21, too old for justfile modules (1.31+)
 brew install bat bottom delta dust just lazygit gh tldr
 
 # Terraform (HashiCorp's tap — the homebrew-core formula is frozen at an old version)
