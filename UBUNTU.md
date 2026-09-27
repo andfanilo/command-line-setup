@@ -182,7 +182,7 @@ curl -fsSL https://omp.sh/install | sh
 
 ## Phase 7: tmux
 
-chezmoi installs `~/.tmux.conf` from `home/dot_tmux.conf` in Phase 4. The prefix is `Ctrl+a`, `|` and `-` split panes, `h` `j` `k` `l` move between panes, and `prefix r` reloads the config.
+chezmoi installs `~/.tmux.conf` from `home/dot_tmux.conf` in Phase 4. The prefix is the default `Ctrl+b`, `|` and `-` split panes, and `prefix r` reloads the config.
 
 ---
 
