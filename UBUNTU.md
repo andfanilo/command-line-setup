@@ -132,6 +132,7 @@ setopt HIST_IGNORE_SPACE
 
 # ── Environment ──
 export EDITOR="code --wait"
+export PATH="$HOME/go/bin:$PATH"   # binaries from `go install`
 
 # ── Aliases ──
 alias v="nvim"
@@ -246,6 +247,7 @@ npm install -g tree-sitter-cli
 # Runtimes
 curl -LsSf https://astral.sh/uv/install.sh | sh
 curl -fsSL https://bun.sh/install | bash
+brew install go   # brew, not apt: Ubuntu 24.04's golang is 1.22, well behind upstream
 
 # AI / Agentic Coding
 curl -fsSL https://claude.ai/install.sh | bash
@@ -318,7 +320,7 @@ sudo apt update && sudo apt upgrade -y
 # snap (VS Code)
 sudo snap refresh code
 
-# Homebrew (Phase 3 CLI tools)
+# Homebrew (Phase 3 CLI tools, Go)
 brew update && brew upgrade
 brew cleanup
 

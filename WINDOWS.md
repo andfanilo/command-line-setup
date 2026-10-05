@@ -229,6 +229,7 @@ If Treesitter parsers fail to compile, force the compiler explicitly:
 # Runtimes
 irm https://astral.sh/uv/install.ps1 | iex
 irm bun.sh/install.ps1 | iex
+scoop install go
 
 # AI / Agentic Coding
 irm https://claude.ai/install.ps1 | iex
@@ -260,7 +261,7 @@ gcloud init
 ## Maintenance
 
 ```powershell
-# Scoop (all Phase 1 & 4 tools)
+# Scoop (Phase 1 & 4 tools, Go)
 scoop update *
 scoop cleanup *
 
