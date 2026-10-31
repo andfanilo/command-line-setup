@@ -1,0 +1,8 @@
+sourceDir = {{ .chezmoi.workingTree | quote }}
+{{- if eq .chezmoi.os "windows" }}
+
+# Run .ps1 scripts with PowerShell 7, so $PROFILE is the pwsh profile.
+[interpreters.ps1]
+    command = "pwsh"
+    args = ["-NoLogo", "-NoProfile"]
+{{- end }}

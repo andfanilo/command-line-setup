@@ -1,0 +1,23 @@
+# Shared git settings. Git reads this file as well as ~/.gitconfig.
+# Keep [user] in ~/.gitconfig, because the identity differs per machine.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	side-by-side = true
+[alias]
+	# graph of all branches and tags (stashes hidden); the *-specific variants take refs, e.g. `git lg1-specific main feature/x`
+	lg = lg1
+	lg1 = lg1-specific --exclude=refs/stash --all
+	lg2 = lg2-specific --exclude=refs/stash --all
+	lg3 = lg3-specific --exclude=refs/stash --all
+	# branch/tag tips only: quick overview of a repo's shape
+	lgb = lg1-specific --simplify-by-decoration --exclude=refs/stash --all
+	# one line: hash - (age) subject - author (refs)
+	lg1-specific = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'
+	# two lines: hash - date (age) refs / subject - author
+	lg2-specific = log --graph --abbrev-commit --decorate --date=format:'%Y-%m-%d %H:%M' --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%ad%C(reset) %C(bold green)(%ar)%C(reset)%C(auto)%d%C(reset)%n          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
+	# three lines: adds commit date, author and committer emails
+	lg3-specific = log --graph --abbrev-commit --decorate --date=format:'%Y-%m-%d %H:%M' --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%ad%C(reset) %C(bold green)(%ar)%C(reset) %C(bold cyan)(committed: %cd)%C(reset)%C(auto)%d%C(reset)%n          %C(white)%s%C(reset)%n          %C(dim white)- %an <%ae>%C(reset) %C(dim white)(committer: %cn <%ce>)%C(reset)'

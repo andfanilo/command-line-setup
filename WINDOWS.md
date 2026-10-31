@@ -23,8 +23,8 @@ scoop bucket add extras
 scoop install vcredist2022
 
 # 3. Install the "Rust" Stack
-# pwsh: PowerShell 7 | starship: Prompt | nvim: Editor
-scoop install pwsh starship neovim fzf ripgrep fd zoxide eza
+# pwsh: PowerShell 7 | starship: Prompt | nvim: Editor | chezmoi: dotfiles
+scoop install pwsh starship neovim fzf ripgrep fd zoxide eza chezmoi
 
 # 4. CLI Apps
 scoop install 7zip bat bottom delta dust ffmpeg jq less PSFzf
@@ -39,103 +39,37 @@ winget install Microsoft.WindowsTerminal.Preview
 
 ```
 
-Wire `delta` to `git`:
+Set your git identity for this machine:
 
 ```powershell
 git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
-
-git config --global core.pager delta
-git config --global interactive.diffFilter "delta --color-only"
-git config --global delta.navigate true
-git config --global delta.side-by-side true
-
 ```
+
+chezmoi wires `delta` to `git` in Phase 2, through `~/.config/git/config`.
 
 ---
 
-## 🐚 Phase 2: Shell Configuration (PowerShell 7)
+## 🐚 Phase 2: Shell Configuration (PowerShell 7) with chezmoi
 
 We use **PowerShell 7 (pwsh)** instead of Git Bash because it handles Windows native paths and long file names significantly better for modern CLI tools.
 
-**Powershell 7 File:** `$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
-*(Create this file if it doesn't exist by typing `notepad $PROFILE` in your terminal)*
+chezmoi copies the PowerShell profile, `starship.toml`, the git delta settings, and the Claude Code config from `home/` in this repository. See [README.md](README.md#managed-config-files) for the full list.
 
 ```powershell
-$env:EDITOR = "code --wait" 
-
-# --- Prompt ---
-Invoke-Expression (&starship init powershell)
-
-# --- PSReadLine ---
-Set-PSReadLineOption -PredictionSource HistoryAndPlugin
-Set-PSReadLineOption -PredictionViewStyle InlineView
-Set-PSReadLineOption -EditMode Windows
-Set-PSReadLineOption -BellStyle None
-Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
-
-# --- Aliases ---
-Set-Alias v nvim
-Set-Alias c code
-Set-Alias tf terraform
-
-Remove-Item Alias:ls  -ErrorAction SilentlyContinue
-Remove-Item Alias:cat -ErrorAction SilentlyContinue
-function ls  { eza --icons --group-directories-first @args }
-function ll  { eza --icons --group-directories-first -la @args }
-function cat { bat --style=plain --paging=never @args 2>$null }
-
-# --- Zoxide (replaces cd) ---
-Invoke-Expression (& { (zoxide init powershell --cmd cd | Out-String) })
-
-# --- FZF ---
-$env:FZF_DEFAULT_COMMAND = "fd --type f --strip-cwd-prefix --hidden --follow --exclude .git"
-$env:FZF_CTRL_T_COMMAND  = $env:FZF_DEFAULT_COMMAND
-$env:FZF_CTRL_T_OPTS = "--preview 'bat --color=always --style=numbers --line-range=:500 {} 2>nul || echo [binary file]'"
-Import-Module PSFzf
-Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
-
-# --- Cleanup ---
-$env:POWERSHELL_UPDATECHECK = 'Off'
-
+chezmoi init --source C:\workspaceperso\command-line-setup https://github.com/andfanilo/command-line-setup.git
+git -C C:\workspaceperso\command-line-setup config user.email contact@andfanilo.com
+chezmoi diff
+chezmoi apply
 ```
 
-**Starship File:** `$HOME\.config\starship.toml`
-*(Create the folder and file if they don't exist: `mkdir -Force ~\.config; notepad ~\.config\starship.toml`)*
+`chezmoi apply` adds this loader line to `$PROFILE`, which OneDrive may have moved out of `$HOME\Documents`:
 
-```toml
-add_newline = true
-
-[character]
-success_symbol = "[❯](bold magenta)"
-error_symbol = "[❯](bold red)"
-
-[directory]
-style = "bold cyan"
-
-[python]
-disabled = true
-[nodejs]
-disabled = true
-[rust]
-disabled = true
-[golang]
-disabled = true
-[package]
-disabled = true
-[docker_context]
-disabled = true
-[gcloud]
-disabled = true
-[battery]
-disabled = true
-[username]
-disabled = true
-[hostname]
-disabled = true
+```powershell
+. "$HOME\.config\powershell\profile.ps1"
 ```
+
+If `$PROFILE` still holds a profile you pasted before, delete that block and keep only the loader line. To change the profile, edit `home/dot_config/powershell/profile.ps1`, or edit `~\.config\powershell\profile.ps1` and run `chezmoi re-add`.
 
 **VS Code:** Change the Integrated Default Profile to Scoop's PowerShell (`pwsh`) in **Settings > Terminal > Default Profile: Windows**.
 

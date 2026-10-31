@@ -1,0 +1,20 @@
+# Principles
+
+Skills in `~/.claude/skills/`. Read the skill in full before applying it, and name the ones that shaped a change in your reply.
+
+| When | Skill |
+|---|---|
+| Sizing a diff, tempted to add a layer or abstraction | `principle-laziness-protocol` |
+| Sequencing an addition, refactor or rewrite | `principle-subtract-before-you-add` |
+| Code branches a lot, or repeats a shape across files | `principle-model-the-domain` |
+| Validation, error handling, framework adapters | `principle-boundary-discipline` |
+| Code that is hard to trace | `principle-minimize-reader-load` |
+| Debugging | `principle-fix-root-causes` |
+| Two fixes on the same premise have failed | `principle-attack-the-premise` |
+| Writing, changing or keeping a test | `principle-test-behavior-not-implementation` |
+| Building a feature or fixing a bug test-first | `tdd` |
+| Designing a module's interface or deciding where a seam goes | `codebase-design` |
+| Before saying a task is done | `principle-prove-it-works` |
+| The same correction a second time | `principle-encode-lessons-in-structure` |
+| Docs, commit messages | `technical-writing` |
+| Stress-testing a plan or decision | `grilling` |

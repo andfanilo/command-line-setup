@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# Make ~/.zshrc load ~/.config/zsh/custom.zsh, and keep the defaults zsh wrote there.
+line='source "$HOME/.config/zsh/custom.zsh"'
+touch "$HOME/.zshrc"
+grep -qxF "$line" "$HOME/.zshrc" || printf '\n%s\n' "$line" >> "$HOME/.zshrc"
+{{- end }}

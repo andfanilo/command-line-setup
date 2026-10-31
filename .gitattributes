@@ -1,0 +1,2 @@
+# Check out LF on every OS so Windows and Linux get the same bytes from chezmoi.
+* text=auto eol=lf

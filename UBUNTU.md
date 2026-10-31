@@ -90,6 +90,9 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 # starship: Prompt | nvim: Editor | modern replacements for ls, cat, cd, grep, find
 brew install starship fzf zoxide eza
 
+# chezmoi: dotfiles (Phase 4)
+brew install chezmoi
+
 # 3. CLI Apps
 # just from brew, not apt: Ubuntu 24.04's apt package is 1.21, too old for justfile modules (1.31+)
 brew install bat bottom delta dust just lazygit gh tldr
@@ -98,124 +101,43 @@ brew install bat bottom delta dust just lazygit gh tldr
 brew install hashicorp/tap/terraform
 ```
 
-Wire `delta` to `git`:
+Set your git identity for this machine:
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
-
-git config --global core.pager delta
-git config --global interactive.diffFilter "delta --color-only"
-git config --global delta.navigate true
-git config --global delta.side-by-side true
 ```
+
+chezmoi wires `delta` to `git` in Phase 4, through `~/.config/git/config`.
 
 ---
 
-## Phase 4: Shell Configuration (Zsh)
+## Phase 4: Shell Configuration (Zsh) with chezmoi
 
-**Zsh config file:** `~/.zshrc`
-
-> **Note:** Append the following to the end of your existing `~/.zshrc` — don't replace it. Zsh's initial setup may have added `compinit` and other defaults that are fine to keep. However, **remove or comment out** any existing prompt setup (`promptinit`, `prompt adam1`, etc.) as it will override Starship.
+chezmoi copies the zsh config, `starship.toml`, `~/.tmux.conf`, the git delta settings, and the Claude Code config from `home/` in this repository. See [README.md](README.md#managed-config-files) for the full list.
 
 ```bash
-# ── Homebrew ──
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
-# ── History ──
-HISTSIZE=10000
-SAVEHIST=10000
-HISTFILE=~/.zsh_history
-setopt SHARE_HISTORY
-setopt HIST_IGNORE_DUPS
-setopt HIST_IGNORE_SPACE
-
-# ── Environment ──
-export EDITOR="code --wait"
-export PATH="$HOME/go/bin:$PATH"   # binaries from `go install`
-
-# ── Aliases ──
-alias v="nvim"
-alias c="code"
-alias ls="eza --icons --group-directories-first"
-alias ll="eza --icons --group-directories-first -la"
-alias cat="bat --style=plain --paging=never"
-alias btm="btm"
-alias fd="fdfind"
-alias tf="terraform"
-
-# ── Zoxide (replaces cd) ──
-eval "$(zoxide init zsh --cmd cd)"
-
-# ── FZF ──
-eval "$(fzf --zsh)"
-export FZF_DEFAULT_COMMAND="fd --type f --strip-cwd-prefix --hidden --follow --exclude .git"
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 {} 2>/dev/null || echo [binary file]'"
-
-# ── Zsh Plugins (lightweight, no framework) ──
-# Auto-download if missing
-ZSH_PLUGIN_DIR="$HOME/.zsh/plugins"
-mkdir -p "$ZSH_PLUGIN_DIR"
-
-if [ ! -d "$ZSH_PLUGIN_DIR/zsh-autosuggestions" ]; then
-  git clone https://github.com/zsh-users/zsh-autosuggestions "$ZSH_PLUGIN_DIR/zsh-autosuggestions"
-fi
-if [ ! -d "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting" ]; then
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting"
-fi
-
-source "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-
-# ── Keybindings ──
-bindkey '^[[A' history-search-backward
-bindkey '^[[B' history-search-forward
-bindkey '^I'   menu-complete
-bindkey '^H'   backward-kill-word       # Ctrl+Backspace
-bindkey '^[[1;5D' backward-word          # Ctrl+Left
-bindkey '^[[1;5C' forward-word           # Ctrl+Right
-
-# ── Prompt (MUST be last in .zshrc — move below nvm/bun if they got appended above) ──
-eval "$(starship init zsh)"
+mkdir -p ~/workspaceperso
+chezmoi init --source ~/workspaceperso/command-line-setup https://github.com/andfanilo/command-line-setup.git
+git -C ~/workspaceperso/command-line-setup config user.email contact@andfanilo.com
+chezmoi diff
+chezmoi apply
 ```
 
-**Starship File:** `~/.config/starship.toml`
+`chezmoi apply` adds this loader line to the end of `~/.zshrc`, and keeps the defaults zsh wrote there:
 
-```toml
-add_newline = true
-
-[character]
-success_symbol = "[❯](bold magenta)"
-error_symbol = "[❯](bold red)"
-
-[directory]
-style = "bold cyan"
-
-[python]
-disabled = true
-[nodejs]
-disabled = true
-[rust]
-disabled = true
-[golang]
-disabled = true
-[package]
-disabled = true
-[docker_context]
-disabled = true
-[gcloud]
-disabled = true
-[battery]
-disabled = true
-[username]
-disabled = true
-[hostname]
-disabled = true
+```bash
+source "$HOME/.config/zsh/custom.zsh"
 ```
+
+Keep these points in mind:
+
+- **Remove or comment out** any existing prompt setup in `~/.zshrc` (`promptinit`, `prompt adam1`), because it overrides Starship.
+- If `~/.zshrc` still holds the block you pasted before, delete that block and keep only the loader line.
+- `custom.zsh` starts Starship last. If an installer such as nvm or bun appends lines to `~/.zshrc` later, move the loader line below them.
+- To change the config, edit `home/dot_config/zsh/custom.zsh`, or edit `~/.config/zsh/custom.zsh` and run `chezmoi re-add`.
 
 ---
-
 ## Phase 5: Neovim
 
 ```bash
@@ -260,37 +182,7 @@ curl -fsSL https://omp.sh/install | sh
 
 ## Phase 7: tmux
 
-**tmux config file:** `~/.tmux.conf`
-
-```bash
-# Modern defaults
-set -g default-terminal "tmux-256color"
-set -ag terminal-overrides ",xterm-256color:RGB"
-set -g mouse on
-set -g base-index 1
-setw -g pane-base-index 1
-set -g renumber-windows on
-set -g history-limit 10000
-set -s escape-time 0
-
-# Prefix: Ctrl+a (easier than Ctrl+b)
-unbind C-b
-set -g prefix C-a
-bind C-a send-prefix
-
-# Intuitive splits
-bind | split-window -h -c "#{pane_current_path}"
-bind - split-window -v -c "#{pane_current_path}"
-
-# Vim-style pane navigation
-bind h select-pane -L
-bind j select-pane -D
-bind k select-pane -U
-bind l select-pane -R
-
-# Reload config
-bind r source-file ~/.tmux.conf \; display "Config reloaded"
-```
+chezmoi installs `~/.tmux.conf` from `home/dot_tmux.conf` in Phase 4. The prefix is `Ctrl+a`, `|` and `-` split panes, `h` `j` `k` `l` move between panes, and `prefix r` reloads the config.
 
 ---
 

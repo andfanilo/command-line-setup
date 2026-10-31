@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Set the shared keys and keep the rest, such as the hook that herdr installs on each machine. */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $settings = setValueAtPath "model" "opus" $settings -}}
+{{- $settings = setValueAtPath "theme" "dark" $settings -}}
+{{- $settings = setValueAtPath "tui" "fullscreen" $settings -}}
+{{- $settings = setValueAtPath "autoUpdatesChannel" "latest" $settings -}}
+{{- $settings = setValueAtPath "agentPushNotifEnabled" true $settings -}}
+{{ toPrettyJson $settings }}

@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Make the pwsh profile load ~/.config/powershell/profile.ps1.
+# $PROFILE moves with OneDrive folder redirection, so chezmoi can't manage it directly.
+$loader = '. "$HOME\.config\powershell\profile.ps1"'
+if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Force $PROFILE | Out-Null }
+if (-not (Select-String -Path $PROFILE -SimpleMatch $loader -Quiet)) { Add-Content $PROFILE $loader }
+{{- end }}
