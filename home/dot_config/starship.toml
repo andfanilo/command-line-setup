@@ -1,4 +1,17 @@
 add_newline = true
+# Wait up to 1 s for version commands. A cold `bun --version` can take longer than the 500 ms default.
+command_timeout = 1000
+
+# Show only these modules. Starship hides every module that this format leaves out.
+format = """
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$python\
+$bun\
+$line_break\
+$character"""
 
 [character]
 success_symbol = "[❯](bold magenta)"
@@ -6,24 +19,3 @@ error_symbol = "[❯](bold red)"
 
 [directory]
 style = "bold cyan"
-
-[python]
-disabled = true
-[nodejs]
-disabled = true
-[rust]
-disabled = true
-[golang]
-disabled = true
-[package]
-disabled = true
-[docker_context]
-disabled = true
-[gcloud]
-disabled = true
-[battery]
-disabled = true
-[username]
-disabled = true
-[hostname]
-disabled = true
