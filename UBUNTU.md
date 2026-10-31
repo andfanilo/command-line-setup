@@ -117,9 +117,9 @@ chezmoi wires `delta` to `git` in Phase 4, through `~/.config/git/config`.
 chezmoi copies the zsh config, `starship.toml`, `~/.tmux.conf`, the git delta settings, and the Claude Code config from `home/` in this repository. See [README.md](README.md#managed-config-files) for the full list.
 
 ```bash
-mkdir -p ~/workspaceperso
-chezmoi init --source ~/workspaceperso/command-line-setup https://github.com/andfanilo/command-line-setup.git
-git -C ~/workspaceperso/command-line-setup config user.email contact@andfanilo.com
+mkdir -p ~/workspace/code
+chezmoi init --source ~/workspace/code/command-line-setup https://github.com/andfanilo/command-line-setup.git
+git -C ~/workspace/code/command-line-setup config user.email contact@andfanilo.com
 chezmoi diff
 chezmoi apply
 ```
