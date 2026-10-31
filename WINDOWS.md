@@ -57,8 +57,8 @@ We use **PowerShell 7 (pwsh)** instead of Git Bash because it handles Windows na
 chezmoi copies the PowerShell profile, `starship.toml`, the git delta settings, and the Claude Code config from `home/` in this repository. See [README.md](README.md#managed-config-files) for the full list.
 
 ```powershell
-chezmoi init --source C:\workspace\code\command-line-setup https://github.com/andfanilo/command-line-setup.git
-git -C C:\workspace\code\command-line-setup config user.email contact@andfanilo.com
+chezmoi init --source C:\workspace\command-line-setup https://github.com/andfanilo/command-line-setup.git
+git -C C:\workspace\command-line-setup config user.email contact@andfanilo.com
 chezmoi diff
 chezmoi apply
 ```

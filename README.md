@@ -41,7 +41,7 @@ The chezmoi commands are the same on Windows and Linux. Only the install command
 | | Windows | Linux |
 |---|---|---|
 | Install | `scoop install chezmoi` | `brew install chezmoi` |
-| Clone path | `C:\workspace\code\command-line-setup` | `~/workspace/code/command-line-setup` |
+| Clone path | `C:\workspace\command-line-setup` | `~/workspace/command-line-setup` |
 
 [WINDOWS.md](WINDOWS.md) and [UBUNTU.md](UBUNTU.md) stay separate because the package managers and shells differ. The OS-specific config sits in `.chezmoiignore` and in the `run_once_` scripts, and both check `.chezmoi.os`.
 
