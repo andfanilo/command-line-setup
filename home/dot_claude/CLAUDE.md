@@ -14,7 +14,12 @@ Skills in `~/.claude/skills/`. Read the skill in full before applying it, and na
 | Writing, changing or keeping a test | `principle-test-behavior-not-implementation` |
 | Building a feature or fixing a bug test-first | `tdd` |
 | Designing a module's interface or deciding where a seam goes | `codebase-design` |
+| Multi-step work, or ordering commits and PRs | `principle-sequence-verifiable-units` |
 | Before saying a task is done | `principle-prove-it-works` |
+| Measuring, or trusting a number you measured | `principle-explain-the-number` |
+| Commands, lifecycle steps or loops that can crash and retry | `principle-make-operations-idempotent` |
+| Long or multi-session work, bulk reading, briefing a subagent | `principle-guard-the-context-window` |
 | The same correction a second time | `principle-encode-lessons-in-structure` |
 | Docs, commit messages | `technical-writing` |
 | Stress-testing a plan or decision | `grilling` |
+| Modelling the domain of a new problem, or auditing a codebase's domain model | `domain-modelling` |
