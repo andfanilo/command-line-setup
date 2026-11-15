@@ -1,0 +1,10 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Set the shared keys and keep the rest, such as project trust levels and hook hashes that Codex writes on each machine. */ -}}
+{{- $config := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $config = fromToml .chezmoi.stdin -}}
+{{- end -}}
+{{- $config = setValueAtPath "approval_policy" "on-request" $config -}}
+{{- $config = setValueAtPath "approvals_reviewer" "auto_review" $config -}}
+{{- $config = setValueAtPath "sandbox_mode" "workspace-write" $config -}}
+{{ toToml $config }}

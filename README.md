@@ -20,6 +20,9 @@ chezmoi copies each file in `home/` to the same path under your home directory. 
 | `dot_claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | both |
 | `dot_claude/skills/` | `~/.claude/skills/` | both |
 | `dot_claude/modify_settings.json` | sets five keys in `~/.claude/settings.json` | both |
+| `dot_codex/AGENTS.md.tmpl` | `~/.codex/AGENTS.md`, built from `dot_claude/CLAUDE.md` with the skill path changed | both |
+| `dot_codex/skills/symlink_<name>.tmpl` | `~/.codex/skills/<name>`, a symlink to `~/.claude/skills/<name>` | both |
+| `dot_codex/modify_config.toml` | sets three keys in `~/.codex/config.toml` | both |
 | `dot_config/powershell/profile.ps1` | `~/.config/powershell/profile.ps1` | Windows |
 | `dot_config/zsh/custom.zsh` | `~/.config/zsh/custom.zsh` | Linux |
 | `dot_tmux.conf` | `~/.tmux.conf` | Linux |
@@ -29,6 +32,8 @@ Some files stay machine-specific on purpose:
 - `~/.gitconfig` keeps `[user]`, because the identity differs per machine. Git reads it and `~/.config/git/config` together.
 - `$PROFILE` and `~/.zshrc` only load the managed shell file. A `run_once_` script adds the loader line. OneDrive can move `$PROFILE`, and zsh writes its own defaults into `~/.zshrc`, so chezmoi doesn't own either file.
 - `~/.claude/settings.json` keeps everything except the five keys in `modify_settings.json`. herdr writes a hook into this file on each machine.
+- `~/.codex/config.toml` keeps everything except `approval_policy`, `approvals_reviewer`, and `sandbox_mode`. Codex writes project trust levels and hook hashes into this file on each machine. chezmoi rewrites the file in its own key order.
+- `~/.codex/hooks.json` comes from herdr.
 - Windows Terminal settings hold per-machine profiles such as SSH hosts, so [WINDOWS.md](WINDOWS.md) keeps them as manual steps.
 - `~/.claude/skills/synced/` comes from the claude.ai account.
 
@@ -101,7 +106,9 @@ chezmoi git -- push
 
 `modify_settings.json` sets `model`, `theme`, `tui`, `autoUpdatesChannel`, and `agentPushNotifEnabled` on every apply. If you change one of these settings with `/model` or `/config`, the next apply resets it. Make lasting changes in the template.
 
-To track a new file, such as a new skill, run `chezmoi add ~/.claude/skills/<name>`.
+To track a new file, such as a new skill, run `chezmoi add ~/.claude/skills/<name>`. To give Codex the new skill too, copy any `home/dot_codex/skills/symlink_*.tmpl` file to `symlink_<name>.tmpl` and change the skill name inside it.
+
+On Windows, the Codex skill symlinks need Developer Mode (Settings > System > Advanced > For developers), or `chezmoi apply` must run as administrator.
 
 ```text
 I changed my dotfiles on this machine. Run `chezmoi status` and `chezmoi re-add`,
