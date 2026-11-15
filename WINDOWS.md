@@ -167,7 +167,7 @@ scoop install go
 
 # AI / Agentic Coding
 irm https://claude.ai/install.ps1 | iex
-scoop install main/pi-coding-agent
+irm https://pi.dev/install.ps1 | iex
 scoop install main/opencode
 irm https://omp.sh/install.ps1 | iex
 ```
@@ -210,6 +210,9 @@ bun upgrade
 
 # Claude Code
 claude update
+
+# Pi (re-run the installer)
+irm https://pi.dev/install.ps1 | iex
 
 # Oh My Pi
 irm https://omp.sh/install.ps1 | iex
