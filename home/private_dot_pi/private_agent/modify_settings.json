@@ -5,7 +5,7 @@
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $settings = setValueAtPath "theme" "dark" $settings -}}
-{{- $settings = setValueAtPath "defaultTools" (list "read" "powershell" "edit" "write") $settings -}}
+{{- $settings = setValueAtPath "defaultTools" (list "read" (ternary "powershell" "bash" (eq .chezmoi.os "windows")) "edit" "write") $settings -}}
 {{- $settings = setValueAtPath "defaultProvider" "openrouter" $settings -}}
 {{- $settings = setValueAtPath "defaultModel" "anthropic/claude-sonnet-5.5" $settings -}}
 {{- $settings = setValueAtPath "hideThinkingBlock" true $settings -}}
