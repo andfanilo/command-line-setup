@@ -1,0 +1,13 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Set the shared keys and keep the rest, such as lastChangelogVersion, which Pi writes on each update. */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $settings = setValueAtPath "theme" "dark" $settings -}}
+{{- $settings = setValueAtPath "defaultTools" (list "read" "powershell" "edit" "write") $settings -}}
+{{- $settings = setValueAtPath "defaultProvider" "openrouter" $settings -}}
+{{- $settings = setValueAtPath "defaultModel" "anthropic/claude-sonnet-5.5" $settings -}}
+{{- $settings = setValueAtPath "hideThinkingBlock" true $settings -}}
+{{- $settings = setValueAtPath "enabledModels" (list "openai-codex/*" "anthropic/*" "google/*" "openrouter/openai/*codex*" "openrouter/anthropic/*" "openrouter/google/*" "openrouter/z-ai/*glm*" "openrouter/deepseek/*" "openrouter/minimax/*") $settings -}}
+{{ toPrettyJson $settings }}
