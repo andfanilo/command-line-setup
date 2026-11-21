@@ -174,7 +174,7 @@ brew install go   # brew, not apt: Ubuntu 24.04's golang is 1.22, well behind up
 # AI / Agentic Coding
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://opencode.ai/install | bash
-npm install -g @mariozechner/pi-coding-agent
+curl -fsSL https://pi.dev/install.sh | sh
 curl -fsSL https://omp.sh/install | sh
 ```
 
@@ -233,6 +233,9 @@ claude update
 
 # OpenCode
 curl -fsSL https://opencode.ai/install | bash
+
+# Pi (re-run the installer)
+curl -fsSL https://pi.dev/install.sh | sh
 
 # Oh My Pi
 curl -fsSL https://omp.sh/install | sh
