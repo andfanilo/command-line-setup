@@ -1,3 +1,6 @@
+# Herdr installs and overwrites its own Pi extension.
+.pi/agent/extensions/herdr-agent-state.ts
+
 {{ if ne .chezmoi.os "windows" }}
 .config/powershell
 {{ end }}
