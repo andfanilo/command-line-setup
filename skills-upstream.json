@@ -1,0 +1,188 @@
+{
+  "sources": {
+    "humanizer": {
+      "repo": "https://github.com/blader/humanizer",
+      "ref": "main"
+    },
+    "matt": {
+      "repo": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "ignore": [
+        "agents/"
+      ]
+    },
+    "pstack": {
+      "repo": "https://github.com/cursor/plugins",
+      "ref": "main"
+    }
+  },
+  "skills": {
+    "codebase-design": {
+      "source": "matt",
+      "path": "skills/engineering/codebase-design",
+      "status": "tracked",
+      "reviewed": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    },
+    "domain-modelling": {
+      "status": "personal",
+      "note": "Own skill; shares its name with mattpocock/skills engineering/domain-modeling but no text."
+    },
+    "grilling": {
+      "source": "matt",
+      "path": "skills/productivity/grilling",
+      "status": "fork",
+      "reviewed": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
+      "note": "Asks each round with the AskUserQuestion tool, recommended choice first."
+    },
+    "humanizer": {
+      "source": "humanizer",
+      "path": "",
+      "status": "tracked",
+      "reviewed": "a32f24407364c74c812b43c15926d638bee1e072"
+    },
+    "principle-attack-the-premise": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-attack-the-premise",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-boundary-discipline": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-boundary-discipline",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-encode-lessons-in-structure": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-encode-lessons-in-structure",
+      "status": "tracked",
+      "reviewed": "08bd59b37834550f5e8fa0bb5e8852204a7534cf",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-explain-the-number": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-explain-the-number",
+      "status": "patched",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ],
+      "note": "Adds token cost; drops the benchmark-checklist link (not vendored here); eval sentence also covers agent-run comparisons."
+    },
+    "principle-fix-root-causes": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-fix-root-causes",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-guard-the-context-window": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-guard-the-context-window",
+      "status": "fork",
+      "reviewed": "08bd59b37834550f5e8fa0bb5e8852204a7534cf",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ],
+      "note": "Rewritten around handoff files, restarts at boundaries and fresh agents."
+    },
+    "principle-laziness-protocol": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-laziness-protocol",
+      "status": "tracked",
+      "reviewed": "08bd59b37834550f5e8fa0bb5e8852204a7534cf",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-make-operations-idempotent": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-make-operations-idempotent",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-minimize-reader-load": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-minimize-reader-load",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-model-the-domain": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-model-the-domain",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-prove-it-works": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-prove-it-works",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-sequence-verifiable-units": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-sequence-verifiable-units",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-subtract-before-you-add": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-subtract-before-you-add",
+      "status": "tracked",
+      "reviewed": "00b14f1df36b32a8dd1529324a3a459f6563b127",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "principle-test-behavior-not-implementation": {
+      "source": "pstack",
+      "path": "pstack/skills/principle-test-behavior-not-implementation",
+      "status": "tracked",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ]
+    },
+    "tdd": {
+      "source": "matt",
+      "path": "skills/engineering/tdd",
+      "status": "tracked",
+      "reviewed": "3f599139104dfceabc7754eeb91319802f85e042"
+    },
+    "technical-writing": {
+      "source": "pstack",
+      "path": "pstack/skills/technical-writing",
+      "status": "patched",
+      "reviewed": "41e400932eca14f289e7db717a70455256b6d388",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ],
+      "note": "Uses humanizer instead of unslop; drops 'swarm' and the tabs rule."
+    }
+  }
+}

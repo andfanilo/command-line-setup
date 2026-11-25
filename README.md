@@ -123,20 +123,82 @@ show me the diff in the chezmoi source repository, then commit and push.
 
 On each other machine, `chezmoi apply` deletes the target.
 
-## Review the third-party skills
+## Update the third-party skills
 
-Some skills in `home/dot_claude/skills/` are copies from other repositories. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists each source, the upstream commit last compared, and the licenses. The copies never update on their own.
+Most skills in `home/dot_claude/skills/` are copies from other repositories. [`skills-upstream.json`](skills-upstream.json) records where each one comes from, the upstream commit it was last reviewed against, and its status:
 
-To review a skill, clone its upstream repository and compare:
+- `tracked`: the copy equals upstream at that commit. `pull` replaces it with upstream's latest version.
+- `patched`: small local edits, listed in `note`. Merge upstream changes by hand, then run `mark`.
+- `fork`: rewritten here. Read upstream changes for ideas, then run `mark`.
+- `personal`: no upstream.
+
+`drop_frontmatter` removes `disable-model-invocation` from upstream before every comparison, so Claude can load the principle skills on its own without that counting as a local edit.
+
+[`scripts/skills.py`](scripts/skills.py) needs uv and git, and runs the same on Windows and Linux:
 
 ```sh
-git diff --no-index ~/.claude/skills/grilling <clone>/skills/productivity/grilling
+uv run scripts/skills.py status          # one line per skill
+uv run scripts/skills.py diff <skill>    # upstream changes since review, then local copy vs upstream
+uv run scripts/skills.py pull <skill>    # tracked skills only
+uv run scripts/skills.py mark <skill>    # after merging a patched or forked skill by hand
+uv run scripts/skills.py resolve --write # find the upstream commit of a new, unreviewed copy
+chezmoi apply ~/.claude/skills           # install the result
 ```
 
-Copy in the changes you want, run `chezmoi re-add`, and update the commit in `THIRD_PARTY_NOTICES.md`.
+### Prompts
+
+Paste one of these into Claude Code, started in this repository.
+
+**Check for upstream changes without changing anything:**
 
 ```text
-For each vendored Claude skill in THIRD_PARTY_NOTICES.md of my chezmoi source
-repository, clone its upstream repository and summarize what changed since the
-commit listed there. Don't change any files.
+Run `uv run scripts/skills.py status` in this chezmoi source repository. For
+each skill with upstream changes since review, run `diff` and tell me in one or
+two lines what upstream changed and what my copy would lose or gain. Don't
+change any files.
 ```
+
+**Update every third-party skill:**
+
+```text
+Update my third-party skills. In this chezmoi source repository, run
+`uv run scripts/skills.py status`. For each skill with upstream changes since
+review, run `diff` and tell me in one or two lines what upstream changed and
+what my copy would lose or gain. Then:
+- tracked: `pull` it, unless the change drops something I rely on; ask me then.
+- patched: merge upstream by hand, keep the edits in its `note`, then `mark` it.
+- fork: propose the upstream ideas worth taking, merge the ones I accept, then
+  `mark` it.
+Check that no skill links to a skill that isn't in home/dot_claude/skills/.
+Run `chezmoi apply ~/.claude/skills` (only that path).
+Show me `git diff --stat` and a summary per skill, and commit and push when I
+agree.
+```
+
+**Add a skill, from a known source or a new reference repository:**
+
+```text
+Add the skill <name> from <GitHub URL of the skill folder> to this chezmoi
+source repository. If its repository isn't under `sources` in
+skills-upstream.json, add it, and add its license and copyright line to
+THIRD_PARTY_NOTICES.md. Add the skill under `skills` with status `tracked`,
+`drop_frontmatter` set if it has `disable-model-invocation`, and no
+`reviewed`, then run `uv run scripts/skills.py pull <name>`. Give Codex and pi
+the skill: copy a `symlink_*.tmpl` in home/dot_codex/skills/ and in
+home/private_dot_pi/private_agent/skills/ to `symlink_<name>.tmpl`. Point out
+any link in the skill to a skill I don't have. Ask me whether it needs a row in
+home/dot_claude/CLAUDE.md. Run `chezmoi apply`, show me the diff, and commit
+and push when I agree.
+```
+
+**Record a local edit to a third-party skill:**
+
+```text
+I edited the skill <name> in this chezmoi source repository. Run
+`uv run scripts/skills.py diff <name>` and summarize my edits against upstream.
+Set its status in skills-upstream.json to `patched` (small edits) or `fork`
+(a rewrite), ask me which if unclear, and write a one-line `note` listing the
+edits so the next update keeps them. Show me the diff, and commit and push when
+I agree.
+```
+

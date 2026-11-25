@@ -1,15 +1,12 @@
 # Third-party notices
 
-These skills in `home/dot_claude/skills/` are copies of MIT-licensed work. Some copies have local edits. "Compared at" is the upstream commit that the copy was last compared against.
+These skills in `home/dot_claude/skills/` are copies of MIT-licensed work. Some copies have local edits. [`skills-upstream.json`](skills-upstream.json) lists each skill's source path, the upstream commit it was last reviewed against, and its local edits.
 
-| Skill | Upstream | Path | Compared at | Local edits |
-|---|---|---|---|---|
-| `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/tdd` | `a496f55` | none |
-| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/productivity/grilling` | `a496f55` | differs |
-| `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/codebase-design` | `a496f55` | differs |
-| `principle-attack-the-premise`, `principle-boundary-discipline`, `principle-encode-lessons-in-structure`, `principle-fix-root-causes`, `principle-laziness-protocol`, `principle-minimize-reader-load`, `principle-model-the-domain`, `principle-prove-it-works`, `principle-subtract-before-you-add`, `principle-test-behavior-not-implementation` | [cursor/plugins](https://github.com/cursor/plugins) | `pstack/skills/<name>` | `4dd1d05` | `disable-model-invocation: true` removed, so Claude can load them on its own |
-| `technical-writing` | [cursor/plugins](https://github.com/cursor/plugins) | `pstack/skills/technical-writing` | `4dd1d05` | differs |
-| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | repository root | not recorded | its `LICENSE` is in the skill directory |
+| Upstream | Skills |
+|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `tdd`, `codebase-design`, `grilling` |
+| [cursor/plugins](https://github.com/cursor/plugins) (`pstack`) | every `principle-*` skill, `technical-writing` |
+| [blader/humanizer](https://github.com/blader/humanizer) | `humanizer`. Its `LICENSE` is in the skill directory. |
 
 ## Licenses
 
