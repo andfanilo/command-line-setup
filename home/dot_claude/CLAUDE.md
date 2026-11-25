@@ -8,6 +8,8 @@ Skills in `~/.claude/skills/`. Read the skill in full before applying it, and na
 | Sequencing an addition, refactor or rewrite | `principle-subtract-before-you-add` |
 | Code branches a lot, or repeats a shape across files | `principle-model-the-domain` |
 | Validation, error handling, framework adapters | `principle-boundary-discipline` |
+| Designing types or signatures, or IDs and other primitives that carry a meaning | `principle-type-system-discipline` |
+| Concurrent actors that may write the same file, key or object | `principle-separate-before-serializing-shared-state` |
 | Code that is hard to trace | `principle-minimize-reader-load` |
 | Debugging | `principle-fix-root-causes` |
 | Two fixes on the same premise have failed | `principle-attack-the-premise` |
