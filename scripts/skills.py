@@ -142,7 +142,7 @@ class Manifest:
         self._sources: dict[str, Source] = {}
 
     def save(self) -> None:
-        MANIFEST.write_text(json.dumps(self.data, indent=2) + "\n", encoding="utf-8")
+        MANIFEST.write_text(json.dumps(self.data, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     def skill(self, name: str) -> dict:
         if name not in self.data["skills"]:
