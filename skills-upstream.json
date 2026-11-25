@@ -30,9 +30,8 @@
     "grilling": {
       "source": "matt",
       "path": "skills/productivity/grilling",
-      "status": "fork",
-      "reviewed": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
-      "note": "Asks each round with the AskUserQuestion tool, recommended choice first."
+      "status": "tracked",
+      "reviewed": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
     },
     "humanizer": {
       "source": "humanizer",
