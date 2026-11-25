@@ -1,9 +1,9 @@
 ---
-name: domain-modelling
+name: domain-modeling
 description: Grill the user about the domain of a new problem, or audit the domain model of an existing codebase, and produce a domain model (glossary, events, lifecycles, invariants, boundaries, outside systems, failure rules, and the types they imply). Use when the user wants to model a domain, design the data model of a new project, or says "domain model", "model this problem", or "grill me on the domain".
 ---
 
-# Domain modelling
+# Domain modeling
 
 Build a shared model of the problem before anyone picks tables, classes, or files. The model is the user's knowledge, written down so a coder can read it. Your job is to ask the questions that pull it out, in an order where each answer makes the next question concrete.
 

@@ -23,9 +23,9 @@
       "status": "tracked",
       "reviewed": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
     },
-    "domain-modelling": {
+    "domain-modeling": {
       "status": "personal",
-      "note": "Own skill; shares its name with mattpocock/skills engineering/domain-modeling but no text."
+      "note": "Own skill: glossary-only domain model, no ADRs. Shares its name with mattpocock/skills engineering/domain-modeling but no text."
     },
     "grilling": {
       "source": "matt",

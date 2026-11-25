@@ -24,4 +24,4 @@ Skills in `~/.claude/skills/`. Read the skill in full before applying it, and na
 | The same correction a second time | `principle-encode-lessons-in-structure` |
 | Docs, commit messages | `technical-writing` |
 | Stress-testing a plan or decision | `grilling` |
-| Modelling the domain of a new problem, or auditing a codebase's domain model | `domain-modelling` |
+| Modeling the domain of a new problem, or auditing a codebase's domain model | `domain-modeling` |
