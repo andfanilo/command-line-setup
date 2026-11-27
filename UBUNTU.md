@@ -165,6 +165,7 @@ source ~/.zshrc
 nvm install --lts
 nvm use --lts
 npm install -g tree-sitter-cli
+npm install --global cf   # Cloudflare CLI
 
 # Runtimes
 curl -LsSf https://astral.sh/uv/install.sh | sh

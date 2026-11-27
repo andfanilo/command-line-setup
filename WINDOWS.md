@@ -164,6 +164,8 @@ If Treesitter parsers fail to compile, force the compiler explicitly:
 irm https://astral.sh/uv/install.ps1 | iex
 irm bun.sh/install.ps1 | iex
 scoop install go
+winget install OpenJS.NodeJS.LTS
+npm install --global cf   # Cloudflare CLI
 
 # AI / Agentic Coding
 irm https://claude.ai/install.ps1 | iex
@@ -201,6 +203,9 @@ scoop cleanup *
 
 # Windows Terminal Preview
 winget upgrade Microsoft.WindowsTerminal.Preview
+
+# Node.js
+winget upgrade OpenJS.NodeJS.LTS
 
 # uv
 uv self update
