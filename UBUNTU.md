@@ -95,7 +95,7 @@ brew install chezmoi
 
 # 3. CLI Apps
 # just from brew, not apt: Ubuntu 24.04's apt package is 1.21, too old for justfile modules (1.31+)
-brew install bat bottom delta dust just lazygit gh tldr
+brew install bat bottom delta dust just lazygit gh tldr gitleaks
 
 # Terraform (HashiCorp's tap — the homebrew-core formula is frozen at an old version)
 brew install hashicorp/tap/terraform
