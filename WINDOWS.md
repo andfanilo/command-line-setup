@@ -166,6 +166,7 @@ irm https://astral.sh/uv/install.ps1 | iex
 irm bun.sh/install.ps1 | iex
 scoop install go
 winget install OpenJS.NodeJS.LTS
+scoop install pnpm
 npm install --global cf   # Cloudflare CLI
 
 # AI / Agentic Coding
@@ -198,7 +199,7 @@ gcloud init
 ## Maintenance
 
 ```powershell
-# Scoop (Phase 1 & 4 tools, Go)
+# Scoop (Phase 1 & 4 tools, Go, pnpm)
 scoop update *
 scoop cleanup *
 

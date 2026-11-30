@@ -165,6 +165,7 @@ source ~/.zshrc
 nvm install --lts
 nvm use --lts
 npm install -g tree-sitter-cli
+npm install -g pnpm@latest
 npm install --global cf   # Cloudflare CLI
 
 # Runtimes
