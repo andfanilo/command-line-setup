@@ -25,4 +25,5 @@ Skills in `~/.claude/skills/`. Read the skill in full before applying it, and na
 | Agent-facing prose grows, or the model changes | `no-prose` |
 | Docs, commit messages | `technical-writing` |
 | Stress-testing a plan or decision | `grilling` |
+| Asking the user to choose in the middle of work | `decision-ask` |
 | Modeling the domain of a new problem, or auditing a codebase's domain model | `domain-modeling` |
