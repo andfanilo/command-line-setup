@@ -21,7 +21,8 @@ Skills in `~/.claude/skills/`. Read the skill in full before applying it, and na
 | Measuring, or trusting a number you measured | `principle-explain-the-number` |
 | Commands, lifecycle steps or loops that can crash and retry | `principle-make-operations-idempotent` |
 | Long or multi-session work, bulk reading, briefing a subagent | `principle-guard-the-context-window` |
-| The same correction a second time | `principle-encode-lessons-in-structure` |
+| The same correction a second time | `principle-encode-lessons-in-structure`, or `correct` for a whole-repo pass |
+| Agent-facing prose grows, or the model changes | `no-prose` |
 | Docs, commit messages | `technical-writing` |
 | Stress-testing a plan or decision | `grilling` |
 | Modeling the domain of a new problem, or auditing a codebase's domain model | `domain-modeling` |

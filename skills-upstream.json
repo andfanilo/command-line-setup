@@ -23,6 +23,16 @@
       "status": "tracked",
       "reviewed": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
     },
+    "correct": {
+      "source": "pstack",
+      "path": "pstack/skills/correct",
+      "status": "patched",
+      "note": "Drops 'Keep the rule table': the checks name their own fix, and a rule table would turn AGENTS.md back into prose.",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ],
+      "reviewed": "ab87fbc2134ca71833bfb23e44ac4cb398960053"
+    },
     "domain-modeling": {
       "status": "personal",
       "note": "Own skill: glossary-only domain model, no ADRs. Shares its name with mattpocock/skills engineering/domain-modeling but no text."
@@ -45,6 +55,16 @@
       "status": "fork",
       "reviewed": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
       "note": "Self-contained: comment-sicko.md is pstack/agents/comment-sicko.md without frontmatter, given to a general-purpose subagent (skills.py does not compare it: diff it by hand). /why inlined, /architect replaced by codebase-design, poteto-mode and principle-redesign-from-first-principles dropped."
+    },
+    "no-prose": {
+      "source": "pstack",
+      "path": "pstack/skills/no-prose",
+      "status": "patched",
+      "note": "Points at the herdr-agent-factory text audit record instead of poteto-mode's eval playbook (not vendored here); lists .claude/skills and .agents/skills in the inventory.",
+      "drop_frontmatter": [
+        "disable-model-invocation"
+      ],
+      "reviewed": "ab87fbc2134ca71833bfb23e44ac4cb398960053"
     },
     "principle-attack-the-premise": {
       "source": "pstack",
