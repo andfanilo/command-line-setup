@@ -39,6 +39,13 @@
       "status": "tracked",
       "reviewed": "a32f24407364c74c812b43c15926d638bee1e072"
     },
+    "no-comments": {
+      "source": "pstack",
+      "path": "pstack/skills/no-comments",
+      "status": "fork",
+      "reviewed": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+      "note": "Self-contained: comment-sicko.md is pstack/agents/comment-sicko.md without frontmatter, given to a general-purpose subagent (skills.py does not compare it: diff it by hand). /why inlined, /architect replaced by codebase-design, poteto-mode and principle-redesign-from-first-principles dropped."
+    },
     "principle-attack-the-premise": {
       "source": "pstack",
       "path": "pstack/skills/principle-attack-the-premise",
@@ -201,6 +208,13 @@
         "disable-model-invocation"
       ],
       "note": "Uses humanizer instead of unslop; drops 'swarm' and the tabs rule."
+    },
+    "wait-what": {
+      "source": "matt",
+      "path": "skills/productivity/wait-what",
+      "status": "patched",
+      "reviewed": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "note": "Glossary also docs/glossary.md or the Glossary in docs/domain-model.md."
     }
   }
 }

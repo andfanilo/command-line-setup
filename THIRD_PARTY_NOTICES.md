@@ -4,8 +4,8 @@ These skills in `home/dot_claude/skills/` are copies of MIT-licensed work. Some 
 
 | Upstream | Skills |
 |---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | `tdd`, `codebase-design`, `grilling` |
-| [cursor/plugins](https://github.com/cursor/plugins) (`pstack`) | every `principle-*` skill, `technical-writing` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `tdd`, `codebase-design`, `grilling`, `wait-what` |
+| [cursor/plugins](https://github.com/cursor/plugins) (`pstack`) | every `principle-*` skill, `technical-writing`, `no-comments` |
 | [blader/humanizer](https://github.com/blader/humanizer) | `humanizer`. Its `LICENSE` is in the skill directory. |
 
 ## Licenses
