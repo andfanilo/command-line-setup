@@ -60,7 +60,7 @@
       "source": "pstack",
       "path": "pstack/skills/no-prose",
       "status": "patched",
-      "note": "Points at the herdr-agent-factory text audit record instead of poteto-mode's eval playbook (not vendored here); lists .claude/skills and .agents/skills in the inventory.",
+      "note": "Points at the herdr-agent-factory text audit record (in the factory's records folder) instead of poteto-mode's eval playbook (not vendored here); lists .claude/skills and .agents/skills in the inventory.",
       "drop_frontmatter": [
         "disable-model-invocation"
       ],

@@ -26,7 +26,7 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 
 ## 3. Run a blinded ablation eval on surviving prose
 
-For a worked example of the steps below (pre-registration, isolated clones, transcript leak audit, blinded judge), read `PREREG.md` and `harness/` in the herdr-agent-factory repo's `.scratch/2026-12-06-audit-text/`.
+For a worked example of the steps below (pre-registration, isolated clones, transcript leak audit, blinded judge), read `PREREG.md` and `harness/` in `2026-12-06-audit-text/` of the factory's records folder (`node <factory>/scripts/round.ts records` prints it).
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
