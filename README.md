@@ -23,6 +23,8 @@ chezmoi copies each file in `home/` to the same path under your home directory. 
 | `dot_codex/AGENTS.md.tmpl` | `~/.codex/AGENTS.md`, built from `dot_claude/CLAUDE.md` with the skill path changed | both |
 | `dot_codex/skills/symlink_<name>.tmpl` | `~/.codex/skills/<name>`, a symlink to `~/.claude/skills/<name>` | both |
 | `dot_codex/modify_config.toml` | sets three keys in `~/.codex/config.toml` | both |
+| `dot_gemini/config/GEMINI.md.tmpl` | `~/.gemini/config/GEMINI.md`, built from `dot_claude/CLAUDE.md` | both |
+| `dot_gemini/config/skills.json.tmpl` | `~/.gemini/config/skills.json`, points Antigravity at `~/.claude/skills/` | both |
 | `dot_config/powershell/profile.ps1` | `~/.config/powershell/profile.ps1` | Windows |
 | `dot_config/zsh/custom.zsh` | `~/.config/zsh/custom.zsh` | Linux |
 | `dot_tmux.conf` | `~/.tmux.conf` | Linux |
