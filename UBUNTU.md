@@ -178,6 +178,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://opencode.ai/install | bash
 curl -fsSL https://pi.dev/install.sh | sh
 curl -fsSL https://omp.sh/install | sh
+curl -fsSL https://antigravity.google/cli/install.sh | bash   # Antigravity CLI (agy), in ~/.local/bin
 ```
 
 ---
@@ -241,6 +242,9 @@ curl -fsSL https://pi.dev/install.sh | sh
 
 # Oh My Pi
 curl -fsSL https://omp.sh/install | sh
+
+# Antigravity CLI
+agy update
 
 # Zsh plugins
 cd ~/.zsh/plugins/zsh-autosuggestions && git pull

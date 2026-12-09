@@ -174,6 +174,7 @@ irm https://claude.ai/install.ps1 | iex
 irm https://pi.dev/install.ps1 | iex
 scoop install main/opencode
 irm https://omp.sh/install.ps1 | iex
+irm https://antigravity.google/cli/install.ps1 | iex   # Antigravity CLI (agy), in %LOCALAPPDATA%\agy\bin
 ```
 
 ### Google Cloud CLI (`gcloud`)
@@ -223,6 +224,9 @@ irm https://pi.dev/install.ps1 | iex
 
 # Oh My Pi
 irm https://omp.sh/install.ps1 | iex
+
+# Antigravity CLI
+agy update
 
 # Google Cloud CLI
 gcloud components update
