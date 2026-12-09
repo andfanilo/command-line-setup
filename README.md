@@ -33,9 +33,8 @@ Some files stay machine-specific on purpose:
 
 - `~/.gitconfig` keeps `[user]`, because the identity differs per machine. Git reads it and `~/.config/git/config` together.
 - `$PROFILE` and `~/.zshrc` only load the managed shell file. A `run_once_` script adds the loader line. OneDrive can move `$PROFILE`, and zsh writes its own defaults into `~/.zshrc`, so chezmoi doesn't own either file.
-- `~/.claude/settings.json` keeps everything except the five keys in `modify_settings.json`. herdr writes a hook into this file on each machine.
+- `~/.claude/settings.json` keeps everything except the five keys in `modify_settings.json`. Hooks and plugins that tools add on each machine stay.
 - `~/.codex/config.toml` keeps everything except `approval_policy`, `approvals_reviewer`, and `sandbox_mode`. Codex writes project trust levels and hook hashes into this file on each machine. chezmoi rewrites the file in its own key order.
-- `~/.codex/hooks.json` comes from herdr.
 - Windows Terminal settings hold per-machine profiles such as SSH hosts, so [WINDOWS.md](WINDOWS.md) keeps them as manual steps.
 - `~/.claude/skills/synced/` comes from the claude.ai account.
 

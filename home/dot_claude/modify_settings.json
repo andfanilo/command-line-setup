@@ -1,5 +1,5 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Set the shared keys and keep the rest, such as the hook that herdr installs on each machine. */ -}}
+{{- /* Set the shared keys and keep the rest, such as hooks and plugins that tools add on each machine. */ -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
