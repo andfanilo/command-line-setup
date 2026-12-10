@@ -175,6 +175,10 @@ irm https://pi.dev/install.ps1 | iex
 scoop install main/opencode
 irm https://omp.sh/install.ps1 | iex
 irm https://antigravity.google/cli/install.ps1 | iex   # Antigravity CLI (agy), in %LOCALAPPDATA%\agy\bin
+
+# Agent skills, from herdr-agent-factory: copies them into ~/.claude/skills and links them for Codex and pi
+git clone https://github.com/andfanilo/herdr-agent-factory C:\workspace\herdr-agent-factory
+node C:\workspace\herdr-agent-factory/skills/factory/scripts/install.ts
 ```
 
 ### Google Cloud CLI (`gcloud`)

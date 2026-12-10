@@ -179,6 +179,10 @@ curl -fsSL https://opencode.ai/install | bash
 curl -fsSL https://pi.dev/install.sh | sh
 curl -fsSL https://omp.sh/install | sh
 curl -fsSL https://antigravity.google/cli/install.sh | bash   # Antigravity CLI (agy), in ~/.local/bin
+
+# Agent skills, from herdr-agent-factory: copies them into ~/.claude/skills and links them for Codex and pi
+git clone https://github.com/andfanilo/herdr-agent-factory ~/workspace/herdr-agent-factory
+node ~/workspace/herdr-agent-factory/skills/factory/scripts/install.ts
 ```
 
 ---

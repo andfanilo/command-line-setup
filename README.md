@@ -18,10 +18,8 @@ chezmoi copies each file in `home/` to the same path under your home directory. 
 | `dot_config/starship.toml` | `~/.config/starship.toml` | both |
 | `dot_config/git/config` | `~/.config/git/config` (delta and `lg` aliases) | both |
 | `dot_claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | both |
-| `dot_claude/skills/` | `~/.claude/skills/` | both |
 | `dot_claude/modify_settings.json` | sets five keys in `~/.claude/settings.json` | both |
 | `dot_codex/AGENTS.md.tmpl` | `~/.codex/AGENTS.md`, built from `dot_claude/CLAUDE.md` with the skill path changed | both |
-| `dot_codex/skills/symlink_<name>.tmpl` | `~/.codex/skills/<name>`, a symlink to `~/.claude/skills/<name>` | both |
 | `dot_codex/modify_config.toml` | sets three keys in `~/.codex/config.toml` | both |
 | `dot_gemini/config/GEMINI.md.tmpl` | `~/.gemini/config/GEMINI.md`, built from `dot_claude/CLAUDE.md` | both |
 | `dot_gemini/config/skills.json.tmpl` | `~/.gemini/config/skills.json`, points Antigravity at `~/.claude/skills/` | both |
@@ -94,12 +92,12 @@ Pull my dotfiles with chezmoi. Show me `chezmoi diff` and wait for my OK before 
 
 ## Push a change from this machine
 
-For a plain file, such as a skill, `CLAUDE.md`, or `starship.toml`, you can edit the target and copy the edit back with `chezmoi re-add`:
+For a plain file, such as `CLAUDE.md` or `starship.toml`, you can edit the target and copy the edit back with `chezmoi re-add`:
 
 ```sh
 chezmoi re-add
 chezmoi git -- diff
-chezmoi git -- commit -am "Update grilling skill"
+chezmoi git -- commit -am "Update the starship prompt"
 chezmoi git -- push
 ```
 
@@ -107,9 +105,7 @@ chezmoi git -- push
 
 `modify_settings.json` sets `model`, `theme`, `tui`, `autoUpdatesChannel`, and `agentPushNotifEnabled` on every apply. If you change one of these settings with `/model` or `/config`, the next apply resets it. Make lasting changes in the template.
 
-To track a new file, such as a new skill, run `chezmoi add ~/.claude/skills/<name>`. To give Codex the new skill too, copy any `home/dot_codex/skills/symlink_*.tmpl` file to `symlink_<name>.tmpl` and change the skill name inside it.
-
-On Windows, the Codex skill symlinks need Developer Mode (Settings > System > Advanced > For developers), or `chezmoi apply` must run as administrator.
+To track a new file, run `chezmoi add <target>`. Skills are the exception: add them in herdr-agent-factory.
 
 ```text
 I changed my dotfiles on this machine. Run `chezmoi status` and `chezmoi re-add`,
@@ -118,88 +114,13 @@ show me the diff in the chezmoi source repository, then commit and push.
 
 ## Remove a file from every machine
 
-1. Run `chezmoi forget <target>` to delete the file from the repository, for example `chezmoi forget ~/.claude/skills/<name>`.
-2. Add the target path to `home/.chezmoiremove`, for example `.claude/skills/<name>`.
+1. Run `chezmoi forget <target>` to delete the file from the repository, for example `chezmoi forget ~/.tmux.conf`.
+2. Add the target path to `home/.chezmoiremove`, for example `.tmux.conf`.
 3. Commit and push.
 
 On each other machine, `chezmoi apply` deletes the target.
 
-## Update the third-party skills
+## Skills
 
-Most skills in `home/dot_claude/skills/` are copies from other repositories. [`skills-upstream.json`](skills-upstream.json) records where each one comes from, the upstream commit it was last reviewed against, and its status:
-
-- `tracked`: the copy equals upstream at that commit. `pull` replaces it with upstream's latest version.
-- `patched`: small local edits, listed in `note`. Merge upstream changes by hand, then run `mark`.
-- `fork`: rewritten here. Read upstream changes for ideas, then run `mark`.
-- `personal`: no upstream.
-
-`drop_frontmatter` removes `disable-model-invocation` from upstream before every comparison, so Claude can load the principle skills on its own without that counting as a local edit.
-
-[`scripts/skills.py`](scripts/skills.py) needs uv and git, and runs the same on Windows and Linux:
-
-```sh
-uv run scripts/skills.py status          # one line per skill
-uv run scripts/skills.py diff <skill>    # upstream changes since review, then local copy vs upstream
-uv run scripts/skills.py pull <skill>    # tracked skills only
-uv run scripts/skills.py mark <skill>    # after merging a patched or forked skill by hand
-uv run scripts/skills.py resolve --write # find the upstream commit of a new, unreviewed copy
-chezmoi apply ~/.claude/skills           # install the result
-```
-
-### Prompts
-
-Paste one of these into Claude Code, started in this repository.
-
-**Check for upstream changes without changing anything:**
-
-```text
-Run `uv run scripts/skills.py status` in this chezmoi source repository. For
-each skill with upstream changes since review, run `diff` and tell me in one or
-two lines what upstream changed and what my copy would lose or gain. Don't
-change any files.
-```
-
-**Update every third-party skill:**
-
-```text
-Update my third-party skills. In this chezmoi source repository, run
-`uv run scripts/skills.py status`. For each skill with upstream changes since
-review, run `diff` and tell me in one or two lines what upstream changed and
-what my copy would lose or gain. Then:
-- tracked: `pull` it, unless the change drops something I rely on; ask me then.
-- patched: merge upstream by hand, keep the edits in its `note`, then `mark` it.
-- fork: propose the upstream ideas worth taking, merge the ones I accept, then
-  `mark` it.
-Check that no skill links to a skill that isn't in home/dot_claude/skills/.
-Run `chezmoi apply ~/.claude/skills` (only that path).
-Show me `git diff --stat` and a summary per skill, and commit and push when I
-agree.
-```
-
-**Add a skill, from a known source or a new reference repository:**
-
-```text
-Add the skill <name> from <GitHub URL of the skill folder> to this chezmoi
-source repository. If its repository isn't under `sources` in
-skills-upstream.json, add it, and add its license and copyright line to
-THIRD_PARTY_NOTICES.md. Add the skill under `skills` with status `tracked`,
-`drop_frontmatter` set if it has `disable-model-invocation`, and no
-`reviewed`, then run `uv run scripts/skills.py pull <name>`. Give Codex and pi
-the skill: copy a `symlink_*.tmpl` in home/dot_codex/skills/ and in
-home/private_dot_pi/private_agent/skills/ to `symlink_<name>.tmpl`. Point out
-any link in the skill to a skill I don't have. Ask me whether it needs a row in
-home/dot_claude/CLAUDE.md. Run `chezmoi apply`, show me the diff, and commit
-and push when I agree.
-```
-
-**Record a local edit to a third-party skill:**
-
-```text
-I edited the skill <name> in this chezmoi source repository. Run
-`uv run scripts/skills.py diff <name>` and summarize my edits against upstream.
-Set its status in skills-upstream.json to `patched` (small edits) or `fork`
-(a rewrite), ask me which if unclear, and write a one-line `note` listing the
-edits so the next update keeps them. Show me the diff, and commit and push when
-I agree.
-```
+Your agent skills live in [herdr-agent-factory](https://github.com/andfanilo/herdr-agent-factory), with their upstream tracking (`skills-upstream.json`, `scripts/skills.py`) and licences. Its `install.ts` copies them into `~/.claude/skills`, links them into `~/.codex/skills` and, when pi is installed, `~/.pi/agent/skills`. This repo still installs `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and Antigravity's `skills.json`, which points at `~/.claude/skills`. chezmoi no longer manages any skill, and `chezmoi apply` deletes none.
 
