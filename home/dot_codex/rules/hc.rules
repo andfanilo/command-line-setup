@@ -1,0 +1,3 @@
+# hc and herdr-app (Herdr) talk to herdr-core and the Herdr window over a pipe and a socket the sandbox blocks: run them outside the sandbox, without asking.
+prefix_rule(pattern = ["hc"], decision = "allow")
+prefix_rule(pattern = ["herdr-app"], decision = "allow")

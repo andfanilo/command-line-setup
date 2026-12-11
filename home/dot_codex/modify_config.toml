@@ -7,4 +7,6 @@
 {{- $config = setValueAtPath "approval_policy" "on-request" $config -}}
 {{- $config = setValueAtPath "approvals_reviewer" "auto_review" $config -}}
 {{- $config = setValueAtPath "sandbox_mode" "workspace-write" $config -}}
+{{- /* hc send pastes a prompt then presses Enter: with paste-burst detection on, Codex keeps that Enter in its input box. */ -}}
+{{- $config = setValueAtPath "disable_paste_burst" true $config -}}
 {{ toToml $config }}
