@@ -11,6 +11,9 @@ Set-PSReadLineOption -BellStyle None
 Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+# Herdr sends Ctrl+Left/Right as ESC b / ESC f, which Windows edit mode leaves unbound.
+Set-PSReadLineKeyHandler -Chord 'Alt+b' -Function BackwardWord
+Set-PSReadLineKeyHandler -Chord 'Alt+f' -Function NextWord
 
 # --- Aliases ---
 Set-Alias v nvim
