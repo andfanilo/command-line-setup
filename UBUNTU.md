@@ -174,6 +174,8 @@ curl -fsSL https://bun.sh/install | bash
 brew install go   # brew, not apt: Ubuntu 24.04's golang is 1.22, well behind upstream
 
 # AI / Agentic Coding
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex --version
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://opencode.ai/install | bash
 curl -fsSL https://pi.dev/install.sh | sh
@@ -239,6 +241,9 @@ bun upgrade
 
 # uv
 uv self update
+
+# Codex CLI
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
 # Claude Code
 claude update

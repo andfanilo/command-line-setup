@@ -170,6 +170,8 @@ scoop install pnpm
 npm install --global cf   # Cloudflare CLI
 
 # AI / Agentic Coding
+npm install --global @openai/codex@latest
+codex --version
 irm https://claude.ai/install.ps1 | iex
 irm https://pi.dev/install.ps1 | iex
 scoop install main/opencode
@@ -219,6 +221,9 @@ uv self update
 
 # Bun
 bun upgrade
+
+# Codex CLI
+npm install --global @openai/codex@latest
 
 # Claude Code
 claude update
