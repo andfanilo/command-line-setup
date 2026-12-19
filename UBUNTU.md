@@ -180,6 +180,11 @@ curl -fsSL https://pi.dev/install.sh | sh
 curl -fsSL https://omp.sh/install | sh
 curl -fsSL https://antigravity.google/cli/install.sh | bash   # Antigravity CLI (agy), in ~/.local/bin
 
+# Herdr App and the hc CLI
+curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+herdr-app --version
+hc --version
+
 # Agent skills, from herdr-agent-factory: copies them into ~/.claude/skills and links them for Codex and pi
 git clone https://github.com/andfanilo/herdr-agent-factory ~/workspace/herdr-agent-factory
 node ~/workspace/herdr-agent-factory/skills/factory/scripts/install.ts
