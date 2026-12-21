@@ -14,7 +14,7 @@ Skills in `~/.claude/skills/`. Read the skill in full before applying it, and na
 | Debugging | `principle-fix-root-causes` |
 | Two fixes on the same premise have failed | `principle-attack-the-premise` |
 | Writing, changing or keeping a test | `principle-test-behavior-not-implementation` |
-| Building a feature or fixing a bug test-first | `tdd` |
+| Fixing a bug that has a cheap test path | `tdd` |
 | Designing a module's interface or deciding where a seam goes | `codebase-design` |
 | Multi-step work, or ordering commits and PRs | `principle-sequence-verifiable-units` |
 | Before saying a task is done | `principle-prove-it-works` |
