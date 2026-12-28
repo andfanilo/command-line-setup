@@ -105,7 +105,7 @@ chezmoi git -- push
 
 `modify_settings.json` sets `model`, `theme`, `tui`, `autoUpdatesChannel`, and `agentPushNotifEnabled` on every apply. If you change one of these settings with `/model` or `/config`, the next apply resets it. Make lasting changes in the template.
 
-To track a new file, run `chezmoi add <target>`. Skills are the exception: add them in herdr-agent-factory.
+To track a new file, run `chezmoi add <target>`.
 
 ```text
 I changed my dotfiles on this machine. Run `chezmoi status` and `chezmoi re-add`,
@@ -119,8 +119,3 @@ show me the diff in the chezmoi source repository, then commit and push.
 3. Commit and push.
 
 On each other machine, `chezmoi apply` deletes the target.
-
-## Skills
-
-Your agent skills live in [herdr-agent-factory](https://github.com/andfanilo/herdr-agent-factory), with their upstream tracking (`skills-upstream.json`, `scripts/skills.py`) and licences. Its `install.ts` copies them into `~/.claude/skills`, links them into `~/.codex/skills` and, when pi is installed, `~/.pi/agent/skills`. This repo still installs `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and Antigravity's `skills.json`, which points at `~/.claude/skills`. chezmoi no longer manages any skill, and `chezmoi apply` deletes none.
-
